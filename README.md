@@ -72,17 +72,17 @@ This system is designed to:
 
 ### 🔁 Retry Control System
 
-* Built using TestNG `IRetryAnalyzer`  
+* Built using TestNG `IRetryAnalyzer`, which runs a failed scenario once more  
 * Handles transient failures  
-* Prevents false negatives  
+* Reduces false failures  
 
 ---
 
 ### 🧠 Stable Interaction Strategy
 
-* Explicit waits only  
-* Anchor-based validation  
-* Works with dynamic DOM  
+* Explicit waits before each click and entry, on top of a 10-second implicit wait  
+* One fixed 3-second pause after adding to the cart  
+* Locators that accept several forms of the "Add to Cart" button  
 
 ---
 
@@ -103,28 +103,36 @@ This system is designed to:
 ---
 
 ## 🏗 Framework Structure
+
+```text
 src/test/java/
-├── base/ # Driver + core setup
-├── pages/ # Page Objects
-├── stepdefinitions/ # BDD mapping
-├── runners/ # Execution control
-└── utils/ # Retry, logs, screenshots
+├── base/             # Driver and shared actions
+├── pages/            # Page Objects
+├── stepdefinitions/  # BDD mapping and hooks
+├── runners/          # Execution control
+└── utils/            # Retry, logs, screenshots, settings
 
 src/test/resources/
-├── features/ # Test scenarios
-├── config.properties # Environment config
-└── log4j2.xml # Logging
+├── features/         # Test scenarios
+├── config.properties # Browser setting
+├── extent.properties # Report location
+└── log4j2.xml        # Logging
+```
+
+`Amazon_BRD_v1.0.docx` holds the requirements. `testng.xml` is the suite that Maven runs.
 
 ---
 
 ## 🧪 Execution Flow
 
-1. Launch Amazon  
-2. Search product  
-3. Validate results  
-4. Add to cart  
-5. Proceed to checkout  
-6. Verify login page  
+There is one scenario, for the product "laptop":
+
+1. Open Amazon India  
+2. Search for the product  
+3. Add the first result that has an "Add to Cart" button  
+4. Open the cart  
+5. Proceed to buy  
+6. Check that the sign-in page opens (it does not sign in or order anything)  
 
 ---
 
@@ -149,14 +157,29 @@ src/test/resources/
 ---
 
 ## ▶️ Run
+
+You need a JDK (11 or newer), [Maven](https://maven.apache.org/install.html) and Google Chrome.
+
+```bash
+git clone https://github.com/ParthGawli37/Amazon-Automation-Framework.git
+cd Amazon-Automation-Framework
 mvn clean test
+```
+
+Then open `target/ExtentReports/Report.html`, or `target/cucumber-reports.html` for the Cucumber report.
+
+Only Chrome is supported. In `config.properties`, only `browser` is used: the address and the wait times are set in
+the code.
 
 ---
 
 ## 🚧 Status
 
 > 🟡 Active Development  
-> Core framework stable. Expanding reliability and scalability.
+> The test runs on the live Amazon site, so it can fail when Amazon shows a robot check or changes its pages.
+
+[AmazonAutomationFramework](https://github.com/ParthGawli37/AmazonAutomationFramework) is a separate project with
+similar tests.
 
 ---
 
